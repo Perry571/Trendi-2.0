@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TradeVision - AI Trading & Art Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #1e293b;
+            --accent: #0ea5e9;
+            --light: #f8fafc;
+            --dark: #0f172a;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --gray: #94a3b8;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: var(--light);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            margin-bottom: 30px;
+            border-bottom: 1px solid var(--gray);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--light);
+        }
+        
+        .logo i {
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        
+        nav a:hover, nav a.active {
+            color: var(--accent);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-primary:hover {
+            background-color: #1d4ed8;
+        }
+        
+        .btn-outline:hover {
+            background-color: rgba(37, 99, 235, 0.1);
+        }
+        
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr 3fr;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .sidebar {
+            background: rgba(30, 41, 59, 0.8);
+            border-radius: 12px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            margin-bottom: 15px;
+        }
+        
+        .sidebar-menu a {
+            color: var(--light);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border-radius: 6px;
+            transition: background 0.3s;
+        }
+        
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background: rgba(37, 99, 235, 0.2);
+        }
+        
+        .main-content {
+            display: grid;
+            gap: 20px;
+        }
+        
+        .card {
+            background: rgba(30, 41, 59, 0.8);
+            border-radius: 12px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .trading-widget {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .crypto-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .crypto-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 8px;
+        }
+        
+        .crypto-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .crypto-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--dark);
+        }
+        
+        .crypto-price {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+        
+        .price-up {
+            color: var(--success);
+        }
+        
+        .price-down {
+            color: var(--danger);
+        }
+        
+        .trading-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .form-group label {
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        
+        .form-group input, .form-group select {
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid var(--gray);
+            background: rgba(15, 23, 42, 0.5);
+            color: var(--light);
+        }
+        
+        .ai-art-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .art-item {
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+        
+        .art-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .art-image {
+            height: 200px;
+            background: linear-gradient(45deg, #6366f1, #8b5cf6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .art-info {
+            padding: 15px;
+        }
+        
+        .art-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .art-description {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        .tab-container {
+            margin-top: 20px;
+        }
+        
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid var(--gray);
+            margin-bottom: 20px;
+        }
+        
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+        }
+        
+        .tab.active {
+            border-bottom: 2px solid var(--accent);
+            color: var(--accent);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: rgba(30, 41, 59, 0.8);
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+            border-top: 1px solid var(--gray);
+            color: var(--gray);
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .trading-widget {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-chart-line"></i>
+                <span>TradeVision</span>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="#" class="active">Dashboard</a></li>
+                    <li><a href="#">Trading</a></li>
+                    <li><a href="#">AI Games</a></li>
+                    <li><a href="#">Gallery</a></li>
+                </ul>
+            </nav>
+            
+            <div class="auth-buttons">
+                <button class="btn btn-outline">Sign In</button>
+                <button class="btn btn-primary">Register</button>
+            </div>
+        </header>
+        
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-value">$42,137.89</div>
+                <div class="stat-label">Portfolio Value</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">+$1,243.23</div>
+                <div class="stat-label">24h Change</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">37</div>
+                <div class="stat-label">Active Trades</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">12</div>
+                <div class="stat-label">AI Artworks</div>
+            </div>
+        </div>
+        
+        <div class="dashboard">
+            <div class="sidebar">
+                <ul class="sidebar-menu">
+                    <li><a href="#" class="active"><i class="fas fa-home"></i> Dashboard</a></li>
+                    <li><a href="#"><i class="fas fa-coins"></i> Crypto Trading</a></li>
+                    <li><a href="#"><i class="fas fa-exchange-alt"></i> Day Trading</a></li>
+                    <li><a href="#"><i class="fas fa-chart-bar"></i> Options</a></li>
+                    <li><a href="#"><i class="fas fa-robot"></i> AI Trading Bots</a></li>
+                    <li><a href="#"><i class="fas fa-gamepad"></i> AI Games</a></li>
+                    <li><a href="#"><i class="fas fa-palette"></i> AI Art Gallery</a></li>
+                    <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+                </ul>
+            </div>
+            
+            <div class="main-content">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Cryptocurrency Trading</h2>
+                        <div class="actions">
+                            <button class="btn btn-primary">Auto Trade</button>
+                        </div>
+                    </div>
+                    
+                    <div class="trading-widget">
+                        <div class="crypto-list">
+                            <div class="crypto-item">
+                                <div class="crypto-info">
+                                    <div class="crypto-icon">
+                                        <i class="fab fa-bitcoin"></i>
+                                    </div>
+                                    <div>
+                                        <div>Bitcoin</div>
+                                        <div>BTC</div>
+                                    </div>
+                                </div>
+                                <div class="crypto-price">
+                                    <div>$37,842.12</div>
+                                    <div class="price-up">+2.34%</div>
+                                </div>
+                            </div>
+                            
+                            <div class="crypto-item">
+                                <div class="crypto-info">
+                                    <div class="crypto-icon">
+                                        <i class="fab fa-ethereum"></i>
+                                    </div>
+                                    <div>
+                                        <div>Ethereum</div>
+                                        <div>ETH</div>
+                                    </div>
+                                </div>
+                                <div class="crypto-price">
+                                    <div>$2,045.67</div>
+                                    <div class="price-up">+1.78%</div>
+                                </div>
+                            </div>
+                            
+                            <div class="crypto-item">
+                                <div class="crypto-info">
+                                    <div class="crypto-icon">
+                                        <i class="fas fa-coins"></i>
+                                    </div>
+                                    <div>
+                                        <div>Cardano</div>
+                                        <div>ADA</div>
+                                    </div>
+                                </div>
+                                <div class="crypto-price">
+                                    <div>$0.38</div>
+                                    <div class="price-down">-0.87%</div>
+                                </div>
+                            </div>
+                            
+                            <div class="crypto-item">
+                                <div class="crypto-info">
+                                    <div class="crypto-icon">
+                                        <i class="fas fa-coins"></i>
+                                    </div>
+                                    <div>
+                                        <div>Solana</div>
+                                        <div>SOL</div>
+                                    </div>
+                                </div>
+                                <div class="crypto-price">
+                                    <div>$41.23</div>
+                                    <div class="price-up">+5.12%</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="trading-form">
+                            <h3>Execute Trade</h3>
+                            <div class="form-group">
+                                <label for="asset">Asset</label>
+                                <select id="asset">
+                                    <option>BTC/USD</option>
+                                    <option>ETH/USD</option>
+                                    <option>ADA/USD</option>
+                                    <option>SOL/USD</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="amount">Amount ($)</label>
+                                <input type="number" id="amount" placeholder="Enter amount">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="leverage">Leverage</label>
+                                <select id="leverage">
+                                    <option>1x</option>
+                                    <option>2x</option>
+                                    <option>5x</option>
+                                    <option>10x</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="type">Order Type</label>
+                                <select id="type">
+                                    <option>Market</option>
+                                    <option>Limit</option>
+                                    <option>Stop Loss</option>
+                                </select>
+                            </div>
+                            
+                            <button class="btn btn-primary">Buy</button>
+                            <button class="btn btn-outline">Sell</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">AI Art Gallery</h2>
+                        <div class="actions">
+                            <button class="btn btn-primary">Generate New Art</button>
+                        </div>
+                    </div>
+                    
+                    <div class="ai-art-gallery">
+                        <div class="art-item">
+                            <div class="art-image">
+                                <i class="fas fa-image fa-3x"></i>
+                            </div>
+                            <div class="art-info">
+                                <div class="art-title">Cosmic Dream</div>
+                                <div class="art-description">Generated 2 days ago</div>
+                            </div>
+                        </div>
+                        
+                        <div class="art-item">
+                            <div class="art-image">
+                                <i class="fas fa-image fa-3x"></i>
+                            </div>
+                            <div class="art-info">
+                                <div class="art-title">Neural Landscape</div>
+                                <div class="art-description">Generated 5 days ago</div>
+                            </div>
+                        </div>
+                        
+                        <div class="art-item">
+                            <div class="art-image">
+                                <i class="fas fa-image fa-3x"></i>
+                            </div>
+                            <div class="art-info">
+                                <div class="art-title">Digital Abyss</div>
+                                <div class="art-description">Generated 1 week ago</div>
+                            </div>
+                        </div>
+                        
+                        <div class="art-item">
+                            <div class="art-image">
+                                <i class="fas fa-image fa-3x"></i>
+                            </div>
+                            <div class="art-info">
+                                <div class="art-title">Quantum Forest</div>
+                                <div class="art-description">Generated 3 days ago</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Options Trading</h2>
+                    </div>
+                    
+                    <div class="tab-container">
+                        <div class="tabs">
+                            <div class="tab active">Call Options</div>
+                            <div class="tab">Put Options</div>
+                            <div class="tab">Strategies</div>
+                        </div>
+                        
+                        <div class="tab-content active">
+                            <p>Trade call options based on market predictions. Select from available options contracts below.</p>
+                            <div class="form-group">
+                                <label for="option">Select Option</label>
+                                <select id="option">
+                                    <option>AAPL 170C 12/15</option>
+                                    <option>TSLA 250C 12/22</option>
+                                    <option>NVDA 500C 01/05</option>
+                                    <option>SPY 450C 12/29</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="contracts">Number of Contracts</label>
+                                <input type="number" id="contracts" placeholder="Enter number of contracts">
+                            </div>
+                            
+                            <button class="btn btn-primary">Buy Call Option</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>TradeVision - AI Powered Trading Platform &copy; 2023</p>
+            <p>This is a demonstration interface. Actual trading involves financial risk.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Tab functionality
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs
+                document.querySelectorAll('.tab').forEach(t => {
+                    t.classList.remove('active');
+                });
+                
+                // Add active class to clicked tab
+                tab.classList.add('active');
+                
+                // You would add code here to show the corresponding tab content
+            });
+        });
+        
+        // Simulate live price updates
+        function updatePrices() {
+            const priceElements = document.querySelectorAll('.crypto-price div:first-child');
+            const changeElements = document.querySelectorAll('.crypto-price div:last-child');
+            
+            priceElements.forEach(el => {
+                const currentPrice = parseFloat(el.textContent.replace('$', '').replace(',', ''));
+                const change = (Math.random() - 0.5) * 100;
+                const newPrice = currentPrice + change;
+                
+                el.textContent = '$' + newPrice.toLocaleString('en-US', {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                });
+            });
+            
+            changeElements.forEach(el => {
+                const change = (Math.random() - 0.5) * 2;
+                const isPositive = change >= 0;
+                
+                el.textContent = (isPositive ? '+' : '') + change.toFixed(2) + '%';
+                el.className = isPositive ? 'price-up' : 'price-down';
+            });
+        }
+        
+        // Update prices every 5 seconds
+        setInterval(updatePrices, 5000);
+        
+        // Simulate portfolio value changes
+        function updatePortfolio() {
+            const portfolioValue = document.querySelector('.stat-value');
+            const currentValue = parseFloat(portfolioValue.textContent.replace('$', '').replace(',', ''));
+            const change = (Math.random() - 0.5) * 200;
+            const newValue = currentValue + change;
+            
+            portfolioValue.textContent = '$' + newValue.toLocaleString('en-US', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+        }
+        
+        // Update portfolio every 8 seconds
+        setInterval(updatePortfolio, 8000);
+    </script>
+</body>
+</html>
